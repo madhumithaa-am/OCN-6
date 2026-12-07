@@ -65,8 +65,153 @@ Fiber length	5–20 m
 <img width="561" height="461" alt="image" src="https://github.com/user-attachments/assets/0f298da2-0dc1-43fd-bab6-0641a5210748" />
 
 ## Python Code
+```
+import numpy as np
+import matplotlib.pyplot as plt
+
+# ==================================================
+# EXPERIMENT 6: EDFA PERFORMANCE ANALYSIS
+# ==================================================
+
+# Constants
+h = 6.626e-34
+c = 3e8
+lambda_s = 1550e-9
+nu = c / lambda_s
+
+# Parameters
+n_sp = 1.2
+B = 50e9
+Pin = 1e-6
+
+# ==================================================
+# 1. GAIN VS PUMP POWER
+# ==================================================
+
+pump_power = np.linspace(0.01, 0.2, 50)
+
+# Same gain model as the lab manual
+G_linear = 1 + 50 * (pump_power / (pump_power + 0.05))
+G_dB = 10 * np.log10(G_linear)
+
+plt.figure(figsize=(8, 5))
+plt.plot(
+    pump_power, G_dB,
+    color="#6A0DAD",
+    linewidth=2.8,
+    marker="o",
+    markersize=3.5,
+    label="EDFA Gain"
+)
+plt.fill_between(
+    pump_power, G_dB,
+    color="#B388EB",
+    alpha=0.25
+)
+
+plt.xlabel("Pump Power (W)", fontsize=12)
+plt.ylabel("Gain (dB)", fontsize=12)
+plt.title("Gain vs Pump Power", fontsize=15, fontweight="bold")
+plt.grid(True, linestyle="--", alpha=0.4)
+plt.legend()
+plt.tight_layout()
+
+
+# ==================================================
+# 2. EDFA GAIN SPECTRUM
+# ==================================================
+
+wavelength = np.linspace(1525, 1565, 100)
+
+# Exact Gaussian gain profile from the lab manual
+G_spec = 30 * np.exp(-((wavelength - 1535) / 10)**2)
+
+plt.figure(figsize=(8, 5))
+plt.plot(
+    wavelength, G_spec,
+    color="#0077B6",
+    linewidth=3,
+    label="EDFA Gain Spectrum"
+)
+plt.fill_between(
+    wavelength, G_spec,
+    color="#48CAE4",
+    alpha=0.30
+)
+
+# Mark the peak of the manual's equation
+plt.scatter(
+    [1535], [30],
+    color="#D00000",
+    s=65,
+    zorder=5,
+    label="Peak Gain"
+)
+
+plt.xlabel("Wavelength (nm)", fontsize=12)
+plt.ylabel("Gain (dB)", fontsize=12)
+plt.title("EDFA Gain Spectrum", fontsize=15, fontweight="bold")
+plt.xlim(1525, 1565)
+plt.ylim(0, 33)
+plt.grid(True, linestyle="--", alpha=0.4)
+plt.legend()
+plt.tight_layout()
+
+
+# ==================================================
+# 3. NOISE FIGURE VS GAIN
+# ==================================================
+
+F = 2 * n_sp * (G_linear - 1) / G_linear
+NF_dB = 10 * np.log10(F)
+
+# ASE power calculation from the lab manual
+P_ASE = 2 * n_sp * (G_linear - 1) * h * nu * B
+
+plt.figure(figsize=(8, 5))
+plt.plot(
+    G_dB, NF_dB,
+    color="#E76F51",
+    linewidth=2.8,
+    marker="s",
+    markersize=3.5,
+    label="Noise Figure"
+)
+plt.fill_between(
+    G_dB, NF_dB,
+    color="#F4A261",
+    alpha=0.25
+)
+
+plt.xlabel("Gain (dB)", fontsize=12)
+plt.ylabel("Noise Figure (dB)", fontsize=12)
+plt.title("Noise Figure vs Gain", fontsize=15, fontweight="bold")
+plt.grid(True, linestyle="--", alpha=0.4)
+plt.legend()
+plt.tight_layout()
+
+
+# ==================================================
+# DISPLAY ALL THREE GRAPHS
+# ==================================================
+
+plt.show()
+
+print("EDFA Performance Analysis completed successfully.")
+print("Number of gain values:", len(G_dB))
+print("Maximum spectral gain:", round(np.max(G_spec), 2), "dB")
+print("Maximum ASE power:", f"{np.max(P_ASE):.3e}", "W")
+```
 
 ## Output
 
-## Result
 
+<img width="1920" height="1140" alt="image" src="https://github.com/user-attachments/assets/e4a703e2-5954-47c9-9b23-e0b62ed485a6" />
+
+<img width="1920" height="1140" alt="image" src="https://github.com/user-attachments/assets/e6c2bf2a-8f01-4d31-ae4b-9c08a2071a75" />
+
+<img width="1920" height="1140" alt="image" src="https://github.com/user-attachments/assets/b78064a2-7d63-424a-a03d-aaf2c80abb1e" />
+
+
+## Result
+Hence got the output and it is verified.
